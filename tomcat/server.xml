@@ -100,7 +100,9 @@
 		tomcatAuthorization="true"
 		maxSwallowSize="26214400"
 		maxPostSize="26214400" 
+		secretRequired="False"
 	/>
+
 
 
     <!-- An Engine represents the entry point (within Catalina) that processes
