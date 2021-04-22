@@ -17,7 +17,10 @@ RUN apt-get -y update && \
 RUN a2enmod proxy 
 RUN a2enmod proxy_http
 RUN a2enmod jk
-
+RUN a2enmod ssl
+RUN echo DOMAIN=$DOMAIN >> /etc/apache2/envvars
+RUN echo APP_NAME=$APP_NAME >> /etc/apache2/envvars
+#RUN a2ensite httpd-ssl.conf
 
 # 
 COPY ./site.com /var/www/site.com/

@@ -5,7 +5,7 @@ RUN mkdir /app
 #VOLUME /user/local/tomcat/webapps
 COPY server.xml /usr/local/tomcat/conf/
 COPY spring-boot-application.war /usr/local/tomcat/webapps/spring-boot-application.war
-RUN ls -la /usr/local/tomcat/webapps
+#RUN ls -la /usr/local/tomcat/webapps
 EXPOSE 8009 
 CMD ["catalina.sh", "run"]
 
