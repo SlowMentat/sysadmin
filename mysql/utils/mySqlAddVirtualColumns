@@ -1,0 +1,107 @@
+#user
+alter table user drop column id_text;
+alter table user add column id_text varchar(36) generated always as (insert(insert(insert(insert(hex(id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+
+#profile
+alter table profile drop column id_text;
+alter table profile add column id_text varchar(36) generated always as (insert(insert(insert(insert(hex(id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+alter table profile add column user_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(user_id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+
+#outfit
+alter table outfit drop column id_text;
+alter table outfit add column id_text varchar(36) generated always as (insert(insert(insert(insert(hex(id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+alter table outfit add column profile_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(profile_id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+alter table outfit add column cover_picture_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(cover_picture_id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+
+#item_content
+alter table item_content add column item_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(item_id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+alter table item_content add column content_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(content_id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+
+#item
+alter table item drop column id_text;
+alter table item add column id_text varchar(36) generated always as (insert(insert(insert(insert(hex(id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+alter table item add column profile_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(profile_id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+alter table item drop column brand_id_text;
+alter table item add column brand_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(brand_id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+alter table item drop column retailer_id_text;
+alter table item add column retailer_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(retailer_id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+alter table item add column picture_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(picture_id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+alter table item add column size_chart_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(size_chart_id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+alter table item add column retailer_account_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(retailer_account_id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+
+alter table item drop column size_group_id_text;
+alter table item add column size_group_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(size_group_id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+
+alter table item drop column outfit_id_text;
+alter table item add column outfit_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(outfit_id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+
+#content
+alter table content drop column id_text;
+alter table content add column id_text varchar(36) generated always as (insert(insert(insert(insert(hex(id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+alter table content add column outfit_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(outfit_id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+
+#picture
+alter table picture drop column id_text;
+alter table picture add column id_text varchar(36) generated always as (insert(insert(insert(insert(hex(id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+alter table picture add column content_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(content_id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+#alter table picture add column item_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(item_id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+
+#picture_delete
+alter table picture_delete drop column id_text;
+alter table picture_delete add column id_text varchar(36) generated always as (insert(insert(insert(insert(hex(id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+
+#bookmark
+alter table bookmark drop column id_text;
+alter table bookmark add column id_text varchar(36) generated always as (insert(insert(insert(insert(hex(id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+alter table bookmark drop column item_id_text;
+alter table bookmark add column item_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(item_id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+
+#tolerance
+alter table tolerance drop column id_text;
+alter table tolerance add column id_text varchar(36) generated always as (insert(insert(insert(insert(hex(id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+alter table tolerance add column profile_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(profile_id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+
+#retailer_account
+alter table retailer_account drop column id_text;
+alter table retailer_account add column id_text varchar(36) generated always as (insert(insert(insert(insert(hex(id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+alter table retailer_account add column user_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(user_id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+
+#size_chart
+alter table size_chart drop column id_text;
+alter table size_chart add column id_text varchar(36) generated always as (insert(insert(insert(insert(hex(id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+alter table size_chart add column retailer_account_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(retailer_account_id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+
+#size_group
+alter table size_group drop column id_text;
+alter table size_group add column id_text varchar(36) generated always as (insert(insert(insert(insert(hex(id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+
+#size_chart_size_group
+alter table size_chart_size_group add column size_chart_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(size_chart_id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+alter table size_chart_size_group add column size_group_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(size_group_id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+
+#user_metrics
+alter table user_metrics drop column id_text;
+alter table user_metrics add column id_text varchar(36) generated always as (insert(insert(insert(insert(hex(id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+alter table user_metrics add column profile_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(profile_id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+
+#profile_stats
+alter table profile_stats drop column id_text;
+alter table profile_stats add column id_text varchar(36) generated always as (insert(insert(insert(insert(hex(id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+alter table profile_stats add column profile_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(profile_id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+
+#shop
+alter table shop drop column id_text;
+alter table shop add column id_text varchar(36) generated always as (insert(insert(insert(insert(hex(id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+
+#like_count
+alter table like_count drop column id_text;
+alter table like_count add column id_text varchar(36) generated always as (insert(insert(insert(insert(hex(id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+alter table like_count add column outfit_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(outfit_id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+
+#like_count_profilee
+alter table like_count_profile add column like_count_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(likeCount_id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+alter table like_count_profile add column profile_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(profile_id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+
+#picture_profile
+alter table picture_profile add column id_text varchar(36) generated always as (insert(insert(insert(insert(hex(id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+alter table picture_profile add column profile_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(profile_id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;

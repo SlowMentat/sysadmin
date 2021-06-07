@@ -1,0 +1,26 @@
+delete from item_content;
+
+#delete from size_chart_size_group;
+#delete from size_group;
+#delete from size_chart;
+
+
+delete from like_count_item;
+# Remove any reference to picture if exists
+update item set picture_id = NULL;
+delete from item where retailer_account_id_text is NULL;
+delete from picture;
+delete from content;
+delete from like_count_profile;
+delete from like_count;
+delete from outfit;
+delete from users_roles;
+delete from user_metrics;
+delete from tolerance;
+delete from profile_stats;
+delete from picture_profile;
+delete from profile;
+delete from hibernate_sequence;
+delete from user_verification_token;
+
+delete from user;

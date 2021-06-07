@@ -6,6 +6,9 @@ COPY server.xml /usr/local/tomcat/conf/
 COPY spring-boot-application.war /usr/local/tomcat/webapps/spring-boot-application.war
 COPY set-env-vars.sh /usr/local/tomcat/bin/
 EXPOSE 8009 
+RUN yum -y install shadow-utils
+RUN useradd ${UID}
+RUN chown -R ${UID}:${GID} /usr/local/tomcat
 
 #ENTRYPOINT [""]
 CMD ["set-env-vars.sh"]

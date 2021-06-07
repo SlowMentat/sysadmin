@@ -1,0 +1,447 @@
+{
+    "mappings" : {
+        "properties" : {
+          "@timestamp" : {
+            "type" : "date"
+          },
+          "@version" : {
+            "type" : "text",
+            "fields" : {
+              "keyword" : {
+                "type" : "keyword",
+                "ignore_above" : 256
+              }
+            }
+          },
+          "apparel_type" : {
+            "type" : "long"
+          },
+          "id_text" : {
+            "type" : "text",
+            "fields" : {
+              "keyword" : {
+                "type" : "keyword",
+                "ignore_above" : 256
+              }
+            }
+          },
+          "platform" : {
+            "type" : "text",
+            "fields" : {
+              "keyword" : {
+                "type" : "keyword",
+                "ignore_above" : 256
+              }
+            }
+          },
+          "product" : {
+            "properties" : {
+              "collections" : {
+                "properties" : {
+                  "edges" : {
+                    "properties" : {
+                      "cursor" : {
+                        "type" : "text",
+                        "fields" : {
+                          "keyword" : {
+                            "type" : "keyword",
+                            "ignore_above" : 256
+                          }
+                        }
+                      },
+                      "node" : {
+                        "properties" : {
+                          "description" : {
+                            "type" : "text",
+                            "fields" : {
+                              "keyword" : {
+                                "type" : "keyword",
+                                "ignore_above" : 256
+                              }
+                            }
+                          },
+                          "handle" : {
+                            "type" : "text",
+                            "fields" : {
+                              "keyword" : {
+                                "type" : "keyword",
+                                "ignore_above" : 256
+                              }
+                            }
+                          },
+                          "id" : {
+                            "type" : "text",
+                            "fields" : {
+                              "keyword" : {
+                                "type" : "keyword",
+                                "ignore_above" : 256
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "pageInfo" : {
+                    "properties" : {
+                      "hasNextPage" : {
+                        "type" : "boolean"
+                      },
+                      "hasPreviousPage" : {
+                        "type" : "boolean"
+                      }
+                    }
+                  }
+                }
+              },
+              "createdAt" : {
+                "type" : "date"
+              },
+              "description" : {
+                "type" : "text",
+                "fields" : {
+                  "keyword" : {
+                    "type" : "keyword",
+                    "ignore_above" : 256
+                  }
+                }
+              },
+              "featuredImage" : {
+                "properties" : {
+                  "altText" : {
+                    "type" : "text",
+                    "fields" : {
+                      "keyword" : {
+                        "type" : "keyword",
+                        "ignore_above" : 256
+                      }
+                    }
+                  },
+                  "id" : {
+                    "type" : "text",
+                    "fields" : {
+                      "keyword" : {
+                        "type" : "keyword",
+                        "ignore_above" : 256
+                      }
+                    }
+                  },
+                  "originalSrc" : {
+                    "type" : "text",
+                    "fields" : {
+                      "keyword" : {
+                        "type" : "keyword",
+                        "ignore_above" : 256
+                      }
+                    }
+                  },
+                  "transformedSrc" : {
+                    "type" : "text",
+                    "fields" : {
+                      "keyword" : {
+                        "type" : "keyword",
+                        "ignore_above" : 256
+                      }
+                    }
+                  }
+                }
+              },
+              "handle" : {
+                "type" : "keyword"
+              },
+              "hanle" : {
+                "type" : "text",
+                "fields" : {
+                  "keyword" : {
+                    "type" : "keyword",
+                    "ignore_above" : 256
+                  }
+                }
+              },
+              "id" : {
+                "type" : "text",
+                "fields" : {
+                  "keyword" : {
+                    "type" : "keyword",
+                    "ignore_above" : 256
+                  }
+                }
+              },
+              "images" : {
+                "properties" : {
+                  "edges" : {
+                    "properties" : {
+                      "cursor" : {
+                        "type" : "text",
+                        "fields" : {
+                          "keyword" : {
+                            "type" : "keyword",
+                            "ignore_above" : 256
+                          }
+                        }
+                      },
+                      "node" : {
+                        "properties" : {
+                          "altText" : {
+                            "type" : "text",
+                            "fields" : {
+                              "keyword" : {
+                                "type" : "keyword",
+                                "ignore_above" : 256
+                              }
+                            }
+                          },
+                          "id" : {
+                            "type" : "text",
+                            "fields" : {
+                              "keyword" : {
+                                "type" : "keyword",
+                                "ignore_above" : 256
+                              }
+                            }
+                          },
+                          "metafields" : {
+                            "properties" : {
+                              "edges" : {
+                                "properties" : {
+                                  "cursor" : {
+                                    "type" : "text",
+                                    "fields" : {
+                                      "keyword" : {
+                                        "type" : "keyword",
+                                        "ignore_above" : 256
+                                      }
+                                    }
+                                  },
+                                  "node" : {
+                                    "properties" : {
+                                      "id" : {
+                                        "type" : "text",
+                                        "fields" : {
+                                          "keyword" : {
+                                            "type" : "keyword",
+                                            "ignore_above" : 256
+                                          }
+                                        }
+                                      },
+                                      "key" : {
+                                        "type" : "text",
+                                        "fields" : {
+                                          "keyword" : {
+                                            "type" : "keyword",
+                                            "ignore_above" : 256
+                                          }
+                                        }
+                                      },
+                                      "namespace" : {
+                                        "type" : "text",
+                                        "fields" : {
+                                          "keyword" : {
+                                            "type" : "keyword",
+                                            "ignore_above" : 256
+                                          }
+                                        }
+                                      },
+                                      "value" : {
+                                        "type" : "text",
+                                        "fields" : {
+                                          "keyword" : {
+                                            "type" : "keyword",
+                                            "ignore_above" : 256
+                                          }
+                                        }
+                                      },
+                                      "valueType" : {
+                                        "type" : "text",
+                                        "fields" : {
+                                          "keyword" : {
+                                            "type" : "keyword",
+                                            "ignore_above" : 256
+                                          }
+                                        }
+                                      }
+                                    }
+                                  }
+                                }
+                              },
+                              "pageInfo" : {
+                                "properties" : {
+                                  "hasNextPage" : {
+                                    "type" : "boolean"
+                                  },
+                                  "hasPreviousPage" : {
+                                    "type" : "boolean"
+                                  }
+                                }
+                              }
+                            }
+                          },
+                          "originalSrc" : {
+                            "type" : "text",
+                            "fields" : {
+                              "keyword" : {
+                                "type" : "keyword",
+                                "ignore_above" : 256
+                              }
+                            }
+                          },
+                          "transformedSrc" : {
+                            "type" : "text",
+                            "fields" : {
+                              "keyword" : {
+                                "type" : "keyword",
+                                "ignore_above" : 256
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              },
+              "onlineStorePreviewUrl" : {
+                "type" : "text",
+                "fields" : {
+                  "keyword" : {
+                    "type" : "keyword",
+                    "ignore_above" : 256
+                  }
+                }
+              },
+              "productType" : {
+                "type" : "text",
+                "fields" : {
+                  "keyword" : {
+                    "type" : "keyword",
+                    "ignore_above" : 256
+                  }
+                }
+              },
+              "publishedAt" : {
+                "type" : "date"
+              },
+              "publishedOnCurrentPublication" : {
+                "type" : "boolean"
+              },
+              "tags" : {
+                "type" : "text",
+                "fields" : {
+                  "keyword" : {
+                    "type" : "keyword",
+                    "ignore_above" : 256
+                  }
+                }
+              },
+              "totalInventory" : {
+                "type" : "long"
+              },
+              "totalVariants" : {
+                "type" : "long"
+              },
+              "variants" : {
+                "properties" : {
+                  "edges" : {
+                    "properties" : {
+                      "cursor" : {
+                        "type" : "text",
+                        "fields" : {
+                          "keyword" : {
+                            "type" : "keyword",
+                            "ignore_above" : 256
+                          }
+                        }
+                      },
+                      "node" : {
+                        "properties" : {
+                          "availableForSale" : {
+                            "type" : "boolean"
+                          },
+                          "defaultCursor" : {
+                            "type" : "text",
+                            "fields" : {
+                              "keyword" : {
+                                "type" : "keyword",
+                                "ignore_above" : 256
+                              }
+                            }
+                          },
+                          "displayName" : {
+                            "type" : "text",
+                            "fields" : {
+                              "keyword" : {
+                                "type" : "keyword",
+                                "ignore_above" : 256
+                              }
+                            }
+                          },
+                          "id" : {
+                            "type" : "text",
+                            "fields" : {
+                              "keyword" : {
+                                "type" : "keyword",
+                                "ignore_above" : 256
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  },
+                  "pageInfo" : {
+                    "properties" : {
+                      "hasNextPage" : {
+                        "type" : "boolean"
+                      },
+                      "hasPreviousPage" : {
+                        "type" : "boolean"
+                      }
+                    }
+                  }
+                }
+              },
+              "vendor" : {
+                "type" : "text",
+                "fields" : {
+                  "keyword" : {
+                    "type" : "keyword",
+                    "ignore_above" : 256
+                  }
+                }
+              }
+            }
+          },
+          "settings" : {
+            "type" : "text",
+            "fields" : {
+              "keyword" : {
+                "type" : "keyword",
+                "ignore_above" : 256
+              }
+            }
+          },
+          "size_group_id_text" : {
+            "type" : "text",
+            "fields" : {
+              "keyword" : {
+                "type" : "keyword",
+                "ignore_above" : 256
+              }
+            }
+          },
+          "suggest" : {
+            "type" : "completion",
+            "analyzer" : "standard",
+            "preserve_separators" : true,
+            "preserve_position_increments" : true,
+            "max_input_length" : 12,
+            "contexts" : [
+              {
+                "name" : "conjunction",
+                "type" : "CATEGORY"
+              }
+			]
+          }
+        }
+      }
+  }

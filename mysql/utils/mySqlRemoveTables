@@ -1,0 +1,12 @@
+
+drop table picture;
+drop table item_content;
+drop table content;
+drop table outfit;
+drop table item;
+drop table users_roles;
+drop table profile;
+drop table hibernate_sequence;
+drop table user;
+show tables;
+

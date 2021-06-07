@@ -1,0 +1,95 @@
+version: '3.5'
+
+services:
+    keystore:
+        build:
+            context: elasticsearch/
+            args:
+                ELK_VERSION: ${ELK_VERSION}
+
+        command: bash /setup/setup-keystore.sh
+        user: "0"
+        
+        volumes:
+            - ./secrets:/secrets
+            - ./setup/:/setup/
+#            - ./elasticsearch/util:/util/
+            - es-data01:/usr/share/elasticsearch/data
+            - es-logs01:/usr/share/elasticsearch/logs
+            - es-util01:/usr/share/elasticsearch/util
+
+        environment:
+            ELASTIC_PASSWORD: ${ELASTIC_PASSWORD}
+            ELASTIC_USERNAME: ${ELASTIC_USERNAME}
+            ELASTICSEARCH_HOST: ${ELASTICSEARCH_HOST}
+            ELASTICSEARCH_PORT: ${ELASTICSEARCH_PORT}
+
+        expose:
+            - "9200"
+            - "9300"
+
+        ports:
+            - "9200:9200"
+        
+        networks:
+            - elasticsearch-setup
+
+    certs:
+        build:
+            context: elasticsearch/
+            args:
+                ELK_VERSION: ${ELK_VERSION}
+
+        command: bash /setup/setup-certs.sh
+        user: "0"
+            
+        volumes:
+            - ./secrets:/secrets
+            - ./setup/:/setup/
+
+        environment:
+            ELASTIC_PASSWORD: ${ELASTIC_PASSWORD}
+
+    logstash-keystore:
+        
+        build:
+            context: logstash/
+            args:
+                ELK_VERSION: ${ELK_VERSION}
+
+        command: bash /setup/setup-logstash-keystore.sh
+        user: "0"
+        
+        volumes:
+            - ./secrets:/secrets
+            - ./setup/:/setup/
+       
+        secrets:
+            - mysql_user
+            - mysql_password
+            - mysql_db
+        
+        environment:
+            MYSQL_USER_FILE: /run/secrets/mysql_user
+            MYSQL_PASSWORD_FILE: /run/secrets/mysql_password
+            MYSQL_DATABASE_FILE: /run/secrets/mysql_db
+        
+secrets:
+    mysql_user:
+        file: ../../secrets/mysql_user
+    mysql_password:
+        file: ../../secrets/mysql_password
+    mysql_db:
+        file: ../../secrets/mysql_db
+
+networks:
+    elasticsearch-setup:
+       driver: bridge 
+
+volumes:
+    es-data01:
+        name: es-data01
+    es-logs01:
+        name: es-logs01
+    es-util01:
+        name: es-util01

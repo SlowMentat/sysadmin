@@ -1,0 +1,14 @@
+
+insert into user () values(1,"email1@email.com",1,"mas","sam");
+insert into profile () values(1, "alias1", "birthday1", 22, "city1", "country1", 128, 12, 32, 1);
+insert into outfit () values(1, "comment1", "coverpicuri1", 3, 1);
+insert into outfit () values(2, "comment2", "coverpicuri2", 5, 1);
+
+insert into content () values(1, "coverpicuri1", 1);
+insert into picture () values(1, "largeuri1", "smalluri1", 1);
+insert into item () values(1, "link1", 22, 33, "size1", "type1", 1);
+insert into item () values(2, "link2", 36, 768, "size2", "type2", 1);
+
+insert into item_content () values(1, 1);
+insert into item_content () values(2, 1);
+show tables;

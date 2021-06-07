@@ -1,0 +1,33 @@
+#user
+alter table user drop column id_text;
+alter table user add column id_text varchar(36) generated always as (insert(insert(insert(insert(hex(Id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+
+#profile
+alter table profile drop column id_text;
+alter table profile add column id_text varchar(36) generated always as (insert(insert(insert(insert(hex(Id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+alter table profile add column user_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(user_Id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+
+#outfit
+alter table outfit drop column id_text;
+alter table outfit add column id_text varchar(36) generated always as (insert(insert(insert(insert(hex(id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+alter table outfit add column profile_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(profile_id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+
+#item_content
+alter table item_content add column item_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(item_id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+alter table item_content add column content_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(content_id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+
+#item
+alter table item drop column id_text;
+alter table item add column id_text varchar(36) generated always as (insert(insert(insert(insert(hex(Id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+alter table item add column profile_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(profile_Id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+
+#content
+alter table content drop column id_text;
+alter table content add column id_text varchar(36) generated always as (insert(insert(insert(insert(hex(id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+alter table content add column outfit_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(outfit_id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+
+#picture
+alter table picture drop column id_text;
+alter table picture add column id_text varchar(36) generated always as (insert(insert(insert(insert(hex(Id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+alter table picture add column content_id_text varchar(36) generated always as (insert(insert(insert(insert(hex(content_id),9,0,'-'),14,0,'-'),19,0,'-'),24,0,'-')) virtual;
+
