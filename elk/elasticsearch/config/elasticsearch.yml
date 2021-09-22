@@ -10,8 +10,13 @@ cluster.initial_master_nodes: ${ELASTIC_INIT_MASTER_NODE}
 xpack.license.self_generated.type: basic
 
 ## Security
-xpack.security.enabled: true
-xpack.security.transport.ssl.enabled: true
-xpack.security.transport.ssl.verification_mode: certificate
-xpack.security.transport.ssl.keystore.path: certs/elastic-certificates.p12
-xpack.security.transport.ssl.truststore.path: certs/elastic-certificates.p12
+#xpack.security.enabled: true
+#xpack.security.transport.ssl.enabled: true
+#xpack.security.transport.ssl.verification_mode: certificate
+#xpack.security.transport.ssl.keystore.path: certs/elastic-certificates.p12
+#xpack.security.transport.ssl.truststore.path: certs/elastic-certificates.p12
+#
+#xpack.security.http.ssl.enabled: true
+#xpack.security.http.ssl.verification_mode: certificate
+#xpack.security.http.ssl.keystore.path: certs/elastic-certificates.p12
+#xpack.security.http.ssl.truststore.path: certs/elastic-certificates.p12

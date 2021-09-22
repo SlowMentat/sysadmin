@@ -21,5 +21,9 @@ If you do end up removing volumes (particularly mysql-data volume), then make su
   2. you may get some noise about a hibernate_sequence not being initialized.  If so run this cmd in a mysql shell: insert into hibernate_sequence (next_val) values (0);
   
 
+Things to consider when mucking about
+When running the docker-compose-setup.yml to setup the elasticsearch keystore, you will need to manually copy the generated keystore in ./sysadmin/elk/secrets to where your secrets directory is located for the docker-compose.yml
+
+For some reason you need to remove the es_util01 volume, rebuild the elasticsearch container for changes in ./sysadmin/elk/elasticsearch/util/ to propogate over.  I think this might have something to do with named volumes (--no-cach build doesn't work)
   
   

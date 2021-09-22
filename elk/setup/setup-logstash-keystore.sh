@@ -2,7 +2,6 @@
 set -e
 
 OUTPUT_FILE=/secrets/logstash.keystore
-#NATIVE_FILE=/usr/share/elasticsearch/config/elasticsearch.keystore
 NATIVE_FILE=/usr/share/logstash/config/logstash.keystore
 
 # Create Keystore

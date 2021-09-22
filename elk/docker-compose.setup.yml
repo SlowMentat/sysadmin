@@ -53,7 +53,7 @@ services:
     logstash-keystore:
         
         build:
-            context: logstash/
+            context: logstash/setup/keystore
             args:
                 ELK_VERSION: ${ELK_VERSION}
 
@@ -73,6 +73,31 @@ services:
             MYSQL_USER_FILE: /run/secrets/mysql_user
             MYSQL_PASSWORD_FILE: /run/secrets/mysql_password
             MYSQL_DATABASE_FILE: /run/secrets/mysql_db
+    
+    logstash-certs:
+        
+        build:
+            context: logstash/setup/certs
+            args:
+                ELK_VERSION: ${ELK_VERSION}
+
+        command: bash /setup/setup-logstash-certs.sh
+        user: "0"
+        
+        volumes:
+            - ./secrets:/secrets
+            - ./setup/:/setup/
+       
+       # secrets:
+       #     - mysql_user
+       #     - mysql_password
+       #     - mysql_db
+       # 
+       # environment:
+       #     MYSQL_USER_FILE: /run/secrets/mysql_user
+       #     MYSQL_PASSWORD_FILE: /run/secrets/mysql_password
+       #     MYSQL_DATABASE_FILE: /run/secrets/mysql_db
+        
         
 secrets:
     mysql_user:

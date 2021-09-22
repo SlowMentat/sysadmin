@@ -70,13 +70,17 @@ services:
             
             #MYSQL_USER: REDACTED
             #MYSQL_PASSWORD: REDACTED
+            
+            #MySQL root password
+            #MYSQL_PASSWORD: REDACTED
+            
             #MYSQL_DATABASE: test2
             ES_HOSTNAME: ${ELASTICSEARCH_HOST}
             ES_PORT: ${ELASTICSEARCH_PORT}
             ELASTIC_USERNAME: ${ELASTIC_USERNAME}
             ELASTIC_PASSWORD: ${ELASTIC_PASSWORD}
             ELASTICSEARCH_HOST_PORT: ${ELASTICSEARCH_HOST}:${ELASTICSEARCH_PORT}
-            LOGSTASH_KEYSTORE_PASS: REDACTED            
+            LOGSTASH_KEYSTORE_PASS: REDACTED
             #LOGSTASH_KEYSTORE_PASS: ${LOGSTASH_KEYSTORE_PASS}
             LS_JAVA_OPTS: "-Xmx${LOGSTASH_HEAP} -Xms${LOGSTASH_HEAP}"
         
@@ -90,6 +94,10 @@ services:
             #- mysql_db 
             - source: logstash.keystore
               target: /usr/share/logstash/config/logstash.keystore
+            - source: elastic-stack-ca.crt
+              target: /usr/share/logstash/config/certs/elastic-stack-ca.crt
+            - source: elastic.certificates
+              target: /usr/share/logstash/config/certs/elastic-certificates.p12
 
     elasticsearch:
         image: docker.elastic.co/elasticsearch/elasticsearch:7.12.1
@@ -143,11 +151,11 @@ services:
             #- cluster.initial_master_nodes=es01
             bootstrap.memory_lock: "true"
      
-        expose:
+        ports:
             - "9200"
             - "9300"
         
-        #command: bash /usr/share/elasticsearch/util/ini-indices.sh 
+        #command: bash /usr/share/elasticsearch/util/ini-indices.sh
 
     tomcat:
         container_name: tomcat-app
@@ -251,6 +259,8 @@ secrets:
         file: ../secrets/elasticsearch.keystore
     elastic.certificates:
         file: ../secrets/elastic-certificates.p12
+    elastic-stack-ca.crt:
+        file: ../secrets/logstash/elastic-stack-ca.crt
     logstash.keystore:
         #file: ../secrets/logstash.keystore
         file: elk/secrets/logstash.keystore

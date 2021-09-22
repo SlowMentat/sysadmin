@@ -2,6 +2,7 @@ ARG ELK_VERSION
 
 FROM docker.elastic.co/elasticsearch/elasticsearch:${ELK_VERSION}
 MAINTAINER DevenBryant <devenb@fitscene.app>
+RUN rm -rf /usr/share/elasticsearch/util/*
 ADD util/ /usr/share/elasticsearch/util
 RUN yum update -y
 RUN yum install -y python3

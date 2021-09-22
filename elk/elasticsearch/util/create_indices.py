@@ -41,7 +41,7 @@ for filename in os.listdir(mappingDir):
 	if filename.endswith('.json'):
             index = os.path.splitext(filename)[0]
             indexUri = "/{}".format(index) 
-            indexNotFound = requests.get(getUrl(indexUri,"")).status_code == 401 
+            indexNotFound = requests.get(getUrl(indexUri,""), auth=HTTPBasicAuth('admin', os.getenv(passwordKey))).status_code == 401 
             # Create new index if none exists
             if indexNotFound:
                 pp.pprint('============== Creating new index: {} =============='.format(index))
