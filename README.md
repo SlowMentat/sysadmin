@@ -4,7 +4,7 @@ Todo: Create sub folders in user-images volume.
 
 **WARNING** - Dont remove volumes otherwise rebuilding images is going to be a PITA. If you do end up removing volumes, particularly mysql-data volume, use the following workaround:
   
-  1.  Re-issue certificates if the certbot-etc volume was removed:  run get ~/sysadmin/get-certificates
+  1.  Re-issue certificates if the certbot-etc volume was removed:  `run get ~/sysadmin/get-certificates`
   
   2.  Start db service without command override and with MYSQL_USER_ROOT ENV set to root in docker-compose.yml.  This should use the default entrypoint to properly 
       Initialize the database.
