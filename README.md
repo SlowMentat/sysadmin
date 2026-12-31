@@ -18,7 +18,7 @@ fitscene-ai/
   sysadmin/       this repository
 ```
 
-All three must be on the branch that contains the local hosting changes. Then, from `sysadmin`:
+Clone all three on their default branches. Then, from `sysadmin`:
 
 ```
 docker compose up -d --build
