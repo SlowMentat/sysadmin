@@ -1,317 +1,146 @@
-﻿---
-version: '3.4'
+name: fitscene
+
 services:
     db:
-        container_name: mysql
-        #image: mysql
-
-        build: 
+        build:
             context: ./mysql
-            network: host
-
-        networks:
-            - backend
-            - elasticsearch
-  
-        #command: --default-authentication-plugin=mysql_native_password
-        restart: always
-  
+        environment:
+            MYSQL_DATABASE: ${MYSQL_DB}
+            MYSQL_USER: ${MYSQL_USER}
+            MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+            MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
         volumes:
             - mysql-data:/var/lib/mysql
-            - mysql-init:/docker-entrypoint-initdb.d
-            - mysql-util:/bin
-  
-        environment: 
-            MYSQL_USER_FILE: /run/secrets/mysql_user
-            MYSQL_PASSWORD_FILE: /run/secrets/mysql_password
-            MYSQL_DATABASE_FILE: /run/secrets/mysql_db
-            MYSQL_ROOT_PASSWORD_FILE: /run/secrets/mysql_root_password
-            
-        secrets:
-            - mysql_user
-            - mysql_password
-            - mysql_db
-            - mysql_root_password
-        
-        #user: "${UID}:${GID}"
-        
-        expose:
-            - "3306"
-        
-        #command: ["/bin/bash", "-c", "source set-env-vars.sh"]
-
-    logstash:
-        container_name: logstash
-        build:
-            context: ./elk/logstash
-            network: host
-            args:
-                ELK_VERSION: ${ELK_VERSION}
-    
-        networks:
-            - backend
-            - elasticsearch
-    
-        #restart: unless-stopped
-
-        volumes:
-            #- ls-pipeline:/usr/share/logstash/pipeline:ro
-            #- ls-config:/usr/share/logstash/config:ro
-            - ./elk/logstash/pipeline/mysql.conf:/usr/share/logstash/pipeline/mysql.conf:ro
-            - ./elk/logstash/config/logstash.yml:/usr/share/logstash/config/logstash.yml:ro
-    
-        environment:
-            MYSQL_DB_HOSTNAME: db
-            MYSQL_DB_PORT: 3306
-            
-            MYSQL_USER_FILE: /run/secrets/mysql_user
-            MYSQL_PASSWORD_FILE: /run/secrets/mysql_password
-            MYSQL_DATABASE_FILE: /run/secrets/mysql_db
-            
-            #MYSQL_USER: REDACTED
-            #MYSQL_PASSWORD: REDACTED
-            
-            #MySQL root password
-            #MYSQL_PASSWORD: REDACTED
-            
-            #MYSQL_DATABASE: test2
-            ES_HOSTNAME: ${ELASTICSEARCH_HOST}
-            ES_PORT: ${ELASTICSEARCH_PORT}
-            ELASTIC_USERNAME: ${ELASTIC_USERNAME}
-            ELASTIC_PASSWORD: ${ELASTIC_PASSWORD}
-            ELASTICSEARCH_HOST_PORT: ${ELASTICSEARCH_HOST}:${ELASTICSEARCH_PORT}
-            LOGSTASH_KEYSTORE_PASS: REDACTED
-            #LOGSTASH_KEYSTORE_PASS: ${LOGSTASH_KEYSTORE_PASS}
-            LS_JAVA_OPTS: "-Xmx${LOGSTASH_HEAP} -Xms${LOGSTASH_HEAP}"
-        
-        depends_on:
-            - elasticsearch
-            - db
-
-        secrets:
-            #- mysql_user
-            #- mysql_password
-            #- mysql_db 
-            - source: logstash.keystore
-              target: /usr/share/logstash/config/logstash.keystore
-            - source: elastic-stack-ca.crt
-              target: /usr/share/logstash/config/certs/elastic-stack-ca.crt
-            - source: elastic.certificates
-              target: /usr/share/logstash/config/certs/elastic-certificates.p12
-
-    elasticsearch:
-        image: docker.elastic.co/elasticsearch/elasticsearch:7.12.1
-        #container_name: es01
-        
-        build:
-            context: ./elk/elasticsearch
-            network: host
-            args:
-                ELK_VERSION: ${ELK_VERSION}
-        
+        healthcheck:
+            # The image's temporary init server has no TCP listener, so this only passes once init is done.
+            test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u\"$$MYSQL_USER\" -p\"$$MYSQL_PASSWORD\" --silent"]
+            interval: 5s
+            timeout: 5s
+            retries: 30
+            start_period: 60s
         restart: unless-stopped
 
-        networks:
-            - elasticsearch
-            - shopify-backend
-        
-        volumes:
-            - es-data01:/usr/share/elasticsearch/data
-            - es-logs01:/usr/share/elasticsearch/logs
-            - es-util01:/usr/share/elasticsearch/util
-            - ./elk/elasticsearch/config/elasticsearch.yml:/usr/share/elasticsearch/config/elasticsearch.yml
-
-        ulimits:
-            memlock:
-                soft: -1
-                hard: -1
-            nofile:
-                soft: 200000
-                hard: 200000
-        
-        secrets:
-            - source: elasticsearch.keystore
-              target: /usr/share/elasticsearch/config/elasticsearch.keystore
-            - source: elastic.certificates
-              target: /usr/share/elasticsearch/config/certs/elastic-certificates.p12
-
+    elasticsearch:
+        image: fitscene-elasticsearch
+        build:
+            context: ./elk/elasticsearch
+            args:
+                ELK_VERSION: ${ELK_VERSION}
         environment:
-            ELASTIC_USERNAME: ${ELASTIC_USERNAME}
-            ELASTIC_PASSWORD: ${ELASTIC_PASSWORD}
-            ELASTICSEARCH_PORT: ${ELASTICSEARCH_PORT}
-            ELASTIC_CLUSTER_NAME: ${ELASTIC_CLUSTER_NAME}
-            ELASTIC_NODE_NAME: ${ELASTIC_NODE_NAME}
-            ELASTIC_INIT_MASTER_NODE: ${ELASTIC_INIT_MASTER_NODE}
-            ELASTIC_DISCOVERY_SEEDS: ${ELASTIC_DISCOVERY_SEEDS}
-            ES_JAVA_OPTS: -Xmx${ELASTICSEARCH_HEAP} -Xms${ELASTICSEARCH_HEAP}
-            LOGSTASH_KEYSTORE_PASS: REDACTED
-            #- node.name=es01
-            #- cluster.name=es-docker-cluster
-            #- discovery.seed_hosts=es01
-            #- cluster.initial_master_nodes=es01
-            bootstrap.memory_lock: "true"
-     
-        ports:
-            - "9200"
-            - "9300"
-        
-        #command: bash /usr/share/elasticsearch/util/ini-indices.sh
+            discovery.type: single-node
+            xpack.security.enabled: "false"
+            xpack.ml.enabled: "false"
+            ingest.geoip.downloader.enabled: "false"
+            cluster.routing.allocation.disk.threshold_enabled: "false"
+            ES_JAVA_OPTS: -Xms${ELASTICSEARCH_HEAP} -Xmx${ELASTICSEARCH_HEAP}
+        volumes:
+            - es-data:/usr/share/elasticsearch/data
+        healthcheck:
+            test: ["CMD-SHELL", "curl -fs 'http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=2s'"]
+            interval: 5s
+            timeout: 5s
+            retries: 30
+            start_period: 60s
+        restart: unless-stopped
 
-    tomcat:
-        container_name: tomcat-app
-        # user the Dockerfile in the current directory
-        
-        user: "${UID}:${GID}"
-        
-        build: 
-            context: ./tomcat
-            network: host
-        
+    # Creates the indices with their mappings, then exits. Must run before the backend, which
+    # would otherwise auto-create them without the autocomplete fields.
+    es-init:
+        image: fitscene-elasticsearch
+        entrypoint: ["bash", "/usr/local/bin/ini-indices.sh"]
+        depends_on:
+            elasticsearch:
+                condition: service_healthy
+
+    logstash:
+        build:
+            context: ./elk/logstash
+            args:
+                ELK_VERSION: ${ELK_VERSION}
         environment:
             MYSQL_DB_HOSTNAME: db
             MYSQL_DB_PORT: 3306
-            MYSQL_USER_FILE: /run/secrets/mysql_user
-            MYSQL_PASSWORD_FILE: /run/secrets/mysql_password
-            MYSQL_DB_FILE: /run/secrets/mysql_db
-            #ES_HOSTNAME: es01
-            ES_HOSTNAME: ${ELASTICSEARCH_HOST}
-            #ES_CLUSTER_NAME: mysql
-            ES_CLUSTER_NAME: ${ELASTIC_CLUSTER_NAME}
-            ELASTIC_USERNAME: ${ELASTIC_USERNAME}
-            ELASTIC_PASSWORD: ${ELASTIC_PASSWORD}
-
-        secrets:
-            - mysql_db
-            - mysql_password
-            - mysql_user
-
-        networks:
-            - backend
-            - ajp
-            - elasticsearch
-            
-        # bind host machine port to container port (respectively)
-        
-        #ports:
-        #   - "8080:8080"
-         
-        expose:
-            - "8009"
-
+            MYSQL_DB: ${MYSQL_DB}
+            MYSQL_USER: ${MYSQL_USER}
+            MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+            ES_HOSTNAME: elasticsearch
+            ES_PORT: 9200
+            XPACK_MONITORING_ENABLED: "false"
+            LS_JAVA_OPTS: -Xms${LOGSTASH_HEAP} -Xmx${LOGSTASH_HEAP}
         depends_on:
-            - db
-            #- httpd
-            - elasticsearch
-        
-        volumes:
-            - ./tomcat/server.xml:/usr/local/tomcat/conf/server.xml
-            - tomcat-webapps:/usr/local/tomcat/webapps
-            - tomcat-logs:/usr/local/tomcat/logs
-            - user-images:/usr/images
-         
-    httpd:
-        container_name: http-proxy
-        
-        user: "${UID}:${GID}"
+            db:
+                condition: service_healthy
+            es-init:
+                condition: service_completed_successfully
+        restart: unless-stopped
 
-        build:
-            context: ./apache
-            network: host
-        
-        networks:
-            - ajp
-            - shopify-backend
-            
+    # Local mailbox: every email the app sends ends up in the web UI on MAILPIT_PORT.
+    mail:
+        image: axllent/mailpit:${MAILPIT_VERSION}
         ports:
-            - "80:80"
-            - "443:443"
-        expose:
-            - "80"
-            - "443"
-        
+            - "127.0.0.1:${MAILPIT_PORT}:8025"
+        restart: unless-stopped
+
+    tomcat:
+        build:
+            context: ./tomcat
+            additional_contexts:
+                oxi: ../oxi
+        environment:
+            MYSQL_DB_HOSTNAME: db
+            MYSQL_DB_PORT: 3306
+            MYSQL_DB: ${MYSQL_DB}
+            MYSQL_USER: ${MYSQL_USER}
+            MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+            ES_HOSTNAME: elasticsearch
+            ES_CLUSTER_NAME: docker-cluster
+            MAIL_HOST: mail
+            MAIL_PORT: 1025
+            APP_BASE_URL: http://localhost:${HTTP_PORT}
+            LOG_LEVEL: ${LOG_LEVEL}
+            CATALINA_OPTS: -Xmx${TOMCAT_HEAP}
+            # Tomcat's default (0027) would stop httpd from reading the uploaded images.
+            UMASK: "0022"
+        volumes:
+            - user-images:/usr/images
+            - app-secrets:/var/lib/oxi
+        depends_on:
+            db:
+                condition: service_healthy
+            es-init:
+                condition: service_completed_successfully
+        restart: unless-stopped
+
+    # Adds demo users and outfits, then exits. Does nothing when they already exist.
+    demo-data:
+        build:
+            context: ./demo-data
+        environment:
+            API_URL: http://tomcat:8080/spring-boot-application
+            MYSQL_DB: ${MYSQL_DB}
+            MYSQL_USER: ${MYSQL_USER}
+            MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+            DEMO_PASSWORD: ${DEMO_PASSWORD}
+        volumes:
+            - user-images:/usr/images
         depends_on:
             - tomcat
-        
+
+    httpd:
+        build:
+            context: ./apache
+            additional_contexts:
+                frontend: ../oxi-frontend
+        ports:
+            - "127.0.0.1:${HTTP_PORT}:80"
         volumes:
-            - ./apache/conf/httpd.conf:/usr/local/apache2/conf/httpd.conf
-            - ./apache/conf/extra/httpd-ssl.conf:/usr/local/apache2/conf/extra/httpd-ssl.conf
-            - ./apache/conf/jk_mod/jk.conf:/etc/apache2/mods-available/jk.conf
-            - apache-logs:/usr/local/apache2/logs
-            - ./apache/conf/jk_mod/workers.properties:/etc/libapache2-mod-jk/workers.properties
-            - ./apache/conf/000-default.conf:/etc/apache2/site-available/000-default.conf
-            - web-root:${WEBROOT}
-            - certbot-etc:/etc/letsencrypt
-            - user-images:/usr/images
-            #- website:/var/www/site.com
-        env_file:
-            - base-variables.env
+            - user-images:/usr/images:ro
+        depends_on:
+            - tomcat
+        restart: unless-stopped
 
-secrets:
-    mysql_user:
-        file: ../secrets/mysql_user
-    mysql_password:
-        file: ../secrets/mysql_password
-    mysql_db:
-        file: ../secrets/mysql_db
-    mysql_root_password:
-        file: ../secrets/mysql_root_password
-    elasticsearch.keystore:
-        file: ../secrets/elasticsearch.keystore
-    elastic.certificates:
-        file: ../secrets/elastic-certificates.p12
-    elastic-stack-ca.crt:
-        file: ../secrets/logstash/elastic-stack-ca.crt
-    logstash.keystore:
-        #file: ../secrets/logstash.keystore
-        file: elk/secrets/logstash.keystore
-
-
-networks:
-    backend:
-        driver: bridge
-    ajp:
-        driver: bridge
-    elasticsearch:
-        driver: bridge
-    shopify-backend:
-        driver: bridge
-
-
-# Shared accross cotnainers
 volumes:
-    ls-pipeline:
-        name: ls-pipeline
-    ls-config:
-        name: ls-config
-
-    es-data01:
-        name: es-data01
-    es-logs01:
-        name: es-logs01
-    es-util01:
-        name: es-util01
-
-    certbot-etc:
-        name: certbot-etc
-    certbot-var:
-        name: certbot-var
-    
-    web-root:
-        name: web-root
-    apache-logs:
-        name: apache-logs
-    user-images: 
-        name: user-images
-    
     mysql-data:
-        name: mysql-data
-    mysql-init:
-        name: mysql-init
-    mysql-util:
-        name: mysql-util
-    
-    tomcat-logs:
-        name: tomcat-logs
-    tomcat-webapps:
-        name: tomcat-webapps
-...
+    es-data:
+    user-images:
+    app-secrets:

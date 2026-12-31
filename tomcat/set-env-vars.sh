@@ -1,29 +1,17 @@
 #!/bin/sh
+set -e
 
-# Set Environemnt Variables
+# Generate the token signing key once and keep it, so that logins survive a restart.
+if [ -z "$JWT_SECRET" ]; then
+	secret_file=/var/lib/oxi/jwt_secret
+	if [ ! -s "$secret_file" ]; then
+		mkdir -p "$(dirname "$secret_file")"
+		(umask 077; head -c 48 /dev/urandom | base64 | tr -d '\n' > "$secret_file")
+	fi
+	JWT_SECRET=$(cat "$secret_file")
+	export JWT_SECRET
+fi
 
-echo Setting Environment Variables.
-export MYSQL_USER=$(cat $MYSQL_USER_FILE)
-export MYSQL_PASSWORD=$(cat $MYSQL_PASSWORD_FILE)
-export MYSQL_DB=$(cat $MYSQL_DB_FILE)
-echo MYSQL_USER=$MYSQL_USER
-echo MYSQL_PASSWORD=$MYSQL_PASSWORD
-echo MYSQL_DB=$MYSQL_DB
+mkdir -p /usr/images/original /usr/images/large /usr/images/medium /usr/images/small /usr/images/thumbnail
 
-echo Adding www-data user.
-#yum -y install shadow-utils
-#useradd ${UID}
-echo Changing user:group permisions to ${UID}:${GID} of /usr/local/tomcat
-#chown -R ${UID}:${GID} /usr/local/tomcat
-
-mkdir /usr/images/original /usr/images/large /usr/images/medium /usr/images/small /usr/images/thumbnail
-
-# Launch Tomcat
-echo Launching Tomcat.
-catalina.sh run
-
-# Keep container open
-echo Finished.
-#exec "$@"
-#while true; do sleep 1; done;
-
+exec catalina.sh run

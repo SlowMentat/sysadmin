@@ -1,24 +1,19 @@
+# "frontend" is the oxi-frontend repository, passed in as an additional build context by docker-compose.yml
+FROM node:16-bullseye AS build
+WORKDIR /build
+COPY --from=frontend package.json package-lock.json ./
+RUN npm ci --legacy-peer-deps --no-audit --no-fund
+COPY --from=frontend webpack.config.js index.template.ejs ./
+COPY --from=frontend public ./public
+COPY --from=frontend src ./src
+RUN npm run build
+RUN mkdir -p dist/legal && \
+    cp -r shop/. public/. dist/ && \
+    cp src/Components/Presentations/privacy-policy.* src/Components/Presentations/terms-and-conditions.html dist/legal/
+
 FROM httpd:2.4
-MAINTAINER DevenBryant <devenb@fitscene.app>
-
-ENV DEBIAN_FRONTEND noninteractive
-ENV LETSENCRYPT_HOME /etc/letsencrypt
-ENV WEBMASTER_MAIL "devenb@fitscene.app"
-ENV APP_NAME "spring-boot-application"
-
-COPY ./site.com /var/www/site.com/
-COPY ./container-startup.sh /etc/bin/
-# Install mod-jk libraries
-RUN apt-get -y update && \
-    apt-get install -y --no-install-recommends libapache2-mod-jk apache2
-RUN a2enmod proxy 
-RUN a2enmod proxy_http
-RUN a2enmod jk
-RUN a2enmod ssl
-RUN echo DOMAIN=$DOMAIN >> /etc/apache2/envvars
-RUN echo APP_NAME=$APP_NAME >> /etc/apache2/envvars
-#RUN ln -s /usr/images /var/www/site.com/dist/
-
-EXPOSE 80 443
-CMD ["/etc/bin/container-startup.sh"]
-#CMD ["apachectl", "-k", "start", "-DFOREGROUND"]
+COPY conf/local.conf /usr/local/apache2/conf/extra/local.conf
+RUN echo "Include conf/extra/local.conf" >> /usr/local/apache2/conf/httpd.conf
+COPY --from=build /build/dist /var/www/site.com/dist
+RUN httpd -t
+EXPOSE 80

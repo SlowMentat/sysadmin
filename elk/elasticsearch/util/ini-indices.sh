@@ -1,23 +1,17 @@
 #!/bin/bash
+# Creates the search indices from mapping_backup/*.json. Existing indices are left alone.
+set -e
 
-printf "\n\n======= Creating elasticsearch indices =======\n"
-printf "==============================================\n\n"
-pip3 install requests
-python3 /usr/share/elasticsearch/util/create_indices.py
+es="http://${ELASTICSEARCH_HOST:-elasticsearch}:${ELASTICSEARCH_PORT:-9200}"
 
-#printf "======= Setting up roles and privileges =======\n"
-#printf "===============================================\n\n"
-#curl -X POST "localhost:9200/_security/api_key?pretty" -H 'Content-Type: application/json' -d'
-#{
-#	"name": "logstash_host001", 
-#	"role_descriptors": {
-#		"logstash_writer": { 
-#			"cluster": ["monitor", "manage_ilm", "read_ilm"],
-#			"index": [{
-#				"names": ["logstash-*"],
-#				"privileges": ["view_index_metadata", "create_doc"]
-#			}]
-#		}
-#	}
-#}'
-									    
+for mapping in /mappings/*.json; do
+	index=$(basename "$mapping" .json)
+	if curl -fs -o /dev/null -I "$es/$index"; then
+		echo "$index: already exists"
+	else
+		curl -fsS -o /dev/null -X PUT -H 'Content-Type: application/json' --data-binary "@$mapping" "$es/$index"
+		echo "$index: created"
+	fi
+done
+
+curl -fsS -o /dev/null -X PUT -H 'Content-Type: application/json' "$es/_all/_settings" -d '{"index.number_of_replicas": 0}'

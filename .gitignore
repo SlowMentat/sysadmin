@@ -25,6 +25,7 @@ ompiled source #
 ######################
 *.log
 *.sql
+!mysql/schema.sql
 *.sqlite
 
 # OS generated files #
@@ -54,3 +55,7 @@ Thumbs.db
 
 # Project Specific #
 ####################
+
+# Secrets and local key material
+elk/secrets/
+apache/dummycert/

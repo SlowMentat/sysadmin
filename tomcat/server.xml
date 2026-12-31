@@ -92,20 +92,6 @@
                clientAuth="false" sslProtocol="TLS" />
     -->
 
-    <!-- Define an AJP 1.3 Connector on port 8009 -->
-    <!--redirectPort="8443" -->
-    <!--tomcatAuthorization="true"-->
-    <!--protocol="AJP/1.3"-->
-    <Connector 
-		port="8009" 
-		protocol="AJP/1.3"
-		redirectPort="8443"
-		maxSwallowSize="26214400"
-		maxPostSize="26214400" 
-		secretRequired="False"
-		tomcatAuthorization="true"
-		address="0.0.0.0"
-	/>
 
 
 
@@ -118,7 +104,7 @@
     <!-- You should set jvmRoute to support load-balancing via AJP ie :
     <Engine name="Catalina" defaultHost="172.18.0.4" jvmRoute="jvm1">
     -->
-    <Engine name="Catalina" defaultHost="tomcat-app" jvmRoute="tomcat1">
+    <Engine name="Catalina" defaultHost="localhost" jvmRoute="tomcat1">
 	
       <!--<Valve className="org.apache.catalina.valves.RemoteAddrValve" allow="24\.19\.232\.19|174\.127\.171\.228|162\.17\.188\.113|71\.197\.167\.156|73\.35\.190\.217|209\.63\.143\.125|172\.31\.99\.198|192\.168\.4\.113|10\.0\.0\.50"/>-->
       <!--For lustering, please take a look at documentation at:
@@ -139,7 +125,7 @@
                resourceName="UserDatabase"/>
       </Realm>
 
-      <Host name="tomcat-app"  appBase="webapps"
+      <Host name="localhost"  appBase="webapps"
             unpackWARs="true" autoDeploy="true">
 
         <!-- SingleSignOn valve, share authentication between web applications
@@ -152,7 +138,7 @@
              Documentation at: /docs/config/valve.html
              Note: The pattern used is equivalent to using pattern="common" -->
         <Valve className="org.apache.catalina.valves.AccessLogValve" directory="logs"
-               prefix="172.18.0.4_access_log" suffix=".txt"
+               prefix="localhost_access_log" suffix=".txt"
                pattern="%h %l %u %t &quot;%r&quot; %s %b" />
 
       </Host>

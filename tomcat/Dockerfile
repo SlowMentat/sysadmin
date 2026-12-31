@@ -1,16 +1,15 @@
-#FROM openjdk:8-jdk-alpine
-FROM tomcat:8.5.65-jdk8-corretto
+# "oxi" is the backend repository, passed in as an additional build context by docker-compose.yml
+FROM gradle:7.6-jdk8 AS build
+WORKDIR /build
+COPY --from=oxi build.gradle settings.gradle ./
+RUN gradle --no-daemon --console=plain dependencies > /dev/null
+COPY --from=oxi main ./main
+RUN gradle --no-daemon --console=plain war
 
-#COPY --from=build /home/gradle/src/build/libs/*.war /user/local/tomcat/webapps/spring-boot-application.war
+FROM tomcat:9.0-jdk8-temurin
 COPY server.xml /usr/local/tomcat/conf/
-COPY spring-boot-application.war /usr/local/tomcat/webapps/spring-boot-application.war
 COPY set-env-vars.sh /usr/local/tomcat/bin/
-EXPOSE 8009 
-RUN yum -y install shadow-utils
-RUN useradd ${UID}
-RUN chown -R ${UID}:${GID} /usr/local/tomcat
-
-#ENTRYPOINT [""]
+RUN chmod +x /usr/local/tomcat/bin/set-env-vars.sh
+COPY --from=build /build/build/libs/spring-boot-application.war /usr/local/tomcat/webapps/
+EXPOSE 8080
 CMD ["set-env-vars.sh"]
-#SHELL ["/bin/bash", "-c", "source set-env-vars.sh"]
-
